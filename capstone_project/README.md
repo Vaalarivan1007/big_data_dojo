@@ -12,11 +12,15 @@ The sample generator in the repository creates local CSV and text inputs. Genera
 |---|---|---|
 | 1 — Foundations | `feat/checkpoint-1` | Inspect schemas and data quality; define raw, cleaned, and curated layers; document metrics and source assumptions. |
 | 2 — HDFS | `feat/checkpoint-2` | Design a distributed landing layout; load sample files into HDFS; explore replication, directories, and safe file operations. |
-| 3 — MapReduce/YARN | `feat/checkpoint-3` | Build a batch aggregation of sales and web-log status counts; submit it to YARN and inspect application logs. |
+| [x] 3 — MapReduce/YARN | `feat/checkpoint-3` | Completed the local MapReduce exercises, including `log_mapreduce.py` for HTTP status and endpoint counts with an error-rate summary. YARN cluster submission and application-log inspection remain unverified until a configured cluster is available. |
 | 4 — Hive | `feat/checkpoint-4` | Define catalog tables over the lake data; partition analytical tables by date; query platform, city, and error-rate metrics. |
 | 5 — Spark | `feat/checkpoint-5` | Build a PySpark ETL pipeline to validate, join, and aggregate profiles, sales, and logs into curated columnar outputs. |
 
 Each stage builds on the previous stage while remaining a focused learning increment. We will adapt the design as concepts are learned rather than pretending a laptop is a production cluster.
+
+### Checkpoint 3 log aggregation
+
+`log_mapreduce.py` parses the Apache-style access records in `datasets/server_logs.txt`. Its mapper emits one `(status_code, 1)` and one `(endpoint, 1)` pair per request, the shuffle-and-sort step groups values by alphabetically sorted keys, and the reducer reports status counts, endpoint traffic, total requests, and the percentage of requests returning HTTP 404 or 500. This is a local Python MapReduce exercise; it does not submit a job to YARN.
 
 ## Suggested Git rhythm
 
