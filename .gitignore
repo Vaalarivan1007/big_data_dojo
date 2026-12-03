@@ -4,3 +4,6 @@ __pycache__/
 datasets/
 *.parquet
 *.orc
+
+mock_hive_warehouse/
+lakehouse_warehouse/
