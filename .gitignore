@@ -7,3 +7,7 @@ datasets/
 
 mock_hive_warehouse/
 lakehouse_warehouse/
+
+.venv/
+
+lakehouse_gold_parquet/
